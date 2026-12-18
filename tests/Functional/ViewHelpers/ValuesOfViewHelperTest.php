@@ -68,6 +68,20 @@ final class ValuesOfViewHelperTest extends AbstractFunctionalTestCase
             'src' => '<f:valuesOf value="{value}" />',
             'expectation' => ['Anna', 'Ben'],
         ];
+        yield 'combined with indexBy' => [
+            'arguments' => [
+                'value' => $users,
+            ],
+            'src' => '{value -> f:indexBy(property: \'id\') -> f:valuesOf(property: \'name\')}',
+            'expectation' => [3 => 'Anna', 7 => 'Ben'],
+        ];
+        yield 'combined with indexBy with string keys' => [
+            'arguments' => [
+                'value' => [['code' => 'de', 'label' => 'German'], ['code' => 'en', 'label' => 'English']],
+            ],
+            'src' => '<f:valuesOf value="{value -> f:indexBy(property: \'code\')}" property="label" />',
+            'expectation' => ['de' => 'German', 'en' => 'English'],
+        ];
         yield 'objects with getters' => [
             'arguments' => [
                 'value' => [new UserWithoutToString('Anna'), new UserWithoutToString('Ben')],

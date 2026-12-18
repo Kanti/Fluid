@@ -23,6 +23,9 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\InvalidArgumentValueException;
  * getter methods and nested property paths like ``author.name`` are
  * supported. If an item doesn't have the property, ``null`` is used as value.
  *
+ * To use the values of another property as keys, combine it with
+ * ``<f:indexBy>``.
+ *
  * Iterators like generators can yield the same key more than once. Without a
  * property, all of their items are used. With a property, only the last item
  * per key is used, like with PHP's :php:`iterator_to_array()` function.
@@ -59,6 +62,18 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\InvalidArgumentValueException;
  * .. code-block:: php
  *
  *    ['Anna', 'Ben']
+ *
+ *
+ * Use another property as keys
+ * ----------------------------
+ *
+ * ::
+ *
+ *    {users -> f:indexBy(property: 'id') -> f:valuesOf(property: 'name')}
+ *
+ * .. code-block:: php
+ *
+ *    [3 => 'Anna', 7 => 'Ben']
  *
  *
  * Output the values as a list
